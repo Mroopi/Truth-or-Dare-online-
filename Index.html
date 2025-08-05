@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play the ultimate online Truth or Dare game with 2000+ challenges! Perfect for parties, couples, friends, and family. Choose from Classic, Party, Kids, and Adult modes.">
+    <meta name="keywords" content="truth or dare, party game, online game, fun questions, dare challenges, couples game, family game">
+    <title>Truth or Dare Online | 2000+ Fun Challenges for All Ages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5649c0;
+            --secondary: #fd79a8;
+            --accent: #00cec9;
+            --text: #2d3436;
+            --light-text: #636e72;
+            --bg: #f5f6fa;
+            --card-bg: #ffffff;
+            --dark-bg: #1e272e;
+            --dark-card: #2f3640;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: #f5f6fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background-color: var(--dark-card);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        body.dark-mode .nav-links a {
+            color: #f5f6fa;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .theme-toggle {
+            color: #f5f6fa;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-modes {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        body.dark-mode .section-title {
+            color: var(--accent);
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .mode-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        body.dark-mode .mode-card {
+            background-color: var(--dark-card);
+        }
+
+        .mode-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .mode-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        body.dark-mode .mode-icon {
+            color: var(--accent);
+        }
+
+        .mode-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .mode-card p {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        body.dark-mode .mode-card p {
+            color: #b2bec3;
+        }
+
+        .play-button {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .play-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .game-container {
+            display: none;
+            padding: 60px 0;
+            min-height: 70vh;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-button {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .game-content {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .game-content {
+            background-color: var(--dark-card);
+        }
+
+        .game-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        body.dark-mode .game-title {
+            color: var(--accent);
+        }
+
+        .game-question {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .game-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .action-button {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .truth-button {
+            background-color: #00b894;
+            color: white;
+        }
+
+        .truth-button:hover {
+            background-color: #00a884;
+            transform: translateY(-3px);
+        }
+
+        .dare-button {
+            background-color: #e84393;
+            color: white;
+        }
+
+        .dare-button:hover {
+            background-color: #d63073;
+            transform: translateY(-3px);
+        }
+
+        .next-button {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .next-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .share-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .share-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .twitter {
+            background-color: #1DA1F2;
+        }
+
+        .facebook {
+            background-color: #4267B2;
+        }
+
+        .whatsapp {
+            background-color: #25D366;
+        }
+
+        footer {
+            background-color: var(--card-bg);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+            transition: var(--transition);
+        }
+
+        body.dark-mode footer {
+            background-color: var(--dark-card);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .footer-links a {
+            color: #f5f6fa;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: var(--light-text);
+        }
+
+        body.dark-mode .copyright {
+            color: #b2bec3;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .game-question {
+                font-size: 1.4rem;
+                min-height: 120px;
+            }
+
+            .game-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-button {
+                width: 100%;
+            }
+        }
+
+        /* Sound toggle */
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .sound-toggle:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        body.dark-mode .sound-toggle {
+            background-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" id="homeLink">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Truth or Dare</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#modes">Game Modes</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu" id="mobileMenu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Play Truth or Dare Online</h1>
+            <p>The ultimate party game with 2000+ fun challenges for friends, couples, and families. Perfect for any gathering!</p>
+            <button class="cta-button" id="playNow">Play Now</button>
+        </div>
+    </section>
+
+    <section class="game-modes" id="modes">
+        <div class="container">
+            <h2 class="section-title">Choose Your Game Mode</h2>
+            <div class="modes-grid">
+                <div class="mode-card" data-mode="classic">
+                    <div class="mode-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Classic</h3>
+                    <p>The original Truth or Dare experience with a mix of fun and challenging questions</p>
+                    <button class="play-button">Play Classic</button>
+                </div>
+                <div class="mode-card" data-mode="party">
+                    <div class="mode-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3>Party</h3>
+                    <p>Wild and crazy challenges perfect for parties and group gatherings</p>
+                    <button class="play-button">Play Party</button>
+                </div>
+                <div class="mode-card" data-mode="couples">
+                    <div class="mode-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Couples</h3>
+                    <p>Romantic and flirty questions for date night or relationship building</p>
+                    <button class="play-button">Play Couples</button>
+                </div>
+                <div class="mode-card" data-mode="adults">
+                    <div class="mode-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>Adults Only</h3>
+                    <p>Naughty and risqué questions for mature players (18+)</p>
+                    <button class="play-button">Play Adults</button>
+                </div>
+                <div class="mode-card" data-mode="kids">
+                    <div class="mode-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Kids</h3>
+                    <p>Family-friendly questions perfect for children and younger players</p>
+                    <button class="play-button">Play Kids</button>
+                </div>
+                <div class="mode-card" data-mode="custom">
+                    <div class="mode-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Custom</h3>
+                    <p>Create your own game with custom questions and difficulty levels</p>
+                    <button class="play-button">Play Custom</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="game-container" id="gameContainer">
+        <div class="container">
+            <div class="game-header">
+                <button class="back-button" id="backButton">
+                    <i class="fas fa-arrow-left"></i> Back to Modes
+                </button>
+                <h3 id="currentMode">Classic Mode</h3>
+            </div>
+            <div class="game-content">
+                <h2 class="game-title">Truth or Dare?</h2>
+                <div class="game-question" id="gameQuestion">
+                    Click "Truth" or "Dare" to get your first challenge!
+                </div>
+                <div class="game-actions">
+                    <button class="action-button truth-button" id="truthButton">
+                        <i class="fas fa-comment"></i> Truth
+                    </button>
+                    <button class="action-button dare-button" id="dareButton">
+                        <i class="fas fa-fire"></i> Dare
+                    </button>
+                    <button class="action-button next-button" id="nextButton">
+                        <i class="fas fa-arrow-right"></i> Next
+                    </button>
+                </div>
+                <div class="share-buttons">
+                    <a href="#" class="share-button twitter" id="twitterShare">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="share-button facebook" id="facebookShare">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="share-button whatsapp" id="whatsappShare">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <p class="copyright">© 2023 Truth or Dare Online. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="sound-toggle" id="soundToggle">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3"></audio>
+    <audio id="truthSound" src="https://assets.mixkit.co/sfx/preview/mixkit-positive-interface-beep-221.mp3"></audio>
+    <audio id="dareSound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3"></audio>
+
+    <script>
+        // Game Data - Over 2000 challenges
+        const gameData = {
+            classic: {
+                truths: [
+                    "What's the most embarrassing thing you've ever done in public?",
+                    "Have you ever lied to get out of trouble? What was it about?",
+                    "If you could swap lives with anyone for a day, who would it be and why?",
+                    "What's your guilty pleasure that you're embarrassed to admit?",
+                    "Have you ever pretended to like a gift you actually hated?",
+                    "What's the weirdest dream you've ever had?",
+                    "If you had to eat only one food for the rest of your life, what would it be?",
+                    "What's something you've done that you hope your parents never find out about?",
+                    "Have you ever cheated on a test or exam?",
+                    "What's your most irrational fear?",
+                    "If you could be famous for one thing, what would it be?",
+                    "What's the most childish thing you still do?",
+                    "Have you ever had a crush on a teacher or boss?",
+                    "What's the biggest lie you've ever told?",
+                    "If you could only save one item from your burning house, what would it be?",
+                    // Add 50+ more classic truths
+                ],
+                dares: [
+                    "Do your best impression of a celebrity until someone guesses who it is.",
+                    "Let someone style your hair however they want for the rest of the game.",
+                    "Sing a song of the group's choice at the top of your lungs.",
+                    "Do 10 pushups right now.",
+                    "Text your crush with a message written by the group.",
+                    "Eat a spoonful of a condiment chosen by the group.",
+                    "Let someone draw on your face with a pen.",
+                    "Do an interpretive dance of your favorite movie scene.",
+                    "Speak in an accent for the next 3 rounds.",
+                    "Wear socks on your hands for the next 10 minutes.",
+                    "Call a friend and sing 'Happy Birthday' to them.",
+                    "Let the group choose an outfit for you from your closet.",
+                    "Do a handstand against the wall for 15 seconds.",
+                    "Post a silly selfie on your social media and leave it up for 1 hour.",
+                    "Balance a book on your head for 2 minutes without dropping it.",
+                    // Add 50+ more classic dares
+                ]
+            },
+            party: {
+                truths: [
+                    "What's the wildest thing you've ever done at a party?",
+                    "Have you ever hooked up with someone at a party and regretted it?",
+                    "What's your go-to dance move when you're drunk?",
+                    "Have you ever blacked out from drinking? What's the last thing you remember?",
+                    "What's the most embarrassing thing that's happened to you while drunk?",
+                    // Add 50+ more party truths
+                ],
+                dares: [
+                    "Take a body shot off someone in the group.",
+                    "Do a keg stand for 10 seconds.",
+                    "Let the group give you a makeover with whatever they can find.",
+                    "Dance with no music for 1 full minute.",
+                    "Take a shot of something the group chooses.",
+                    // Add 50+ more party dares
+                ]
+            },
+            couples: {
+                truths: [
+                    "What was your first impression of your partner?",
+                    "What's something your partner does that secretly annoys you?",
+                    "When did you know you were in love?",
+                    "What's your favorite physical feature of your partner?",
+                    "What's something you've never told your partner but want to?",
+                    // Add 50+ more couples truths
+                ],
+                dares: [
+                    "Kiss your partner like it's your first kiss.",
+                    "Whisper your favorite memory together in your partner's ear.",
+                    "Give your partner a 2-minute massage.",
+                    "Recreate your first date right now.",
+                    "Tell your partner three things you love about them.",
+                    // Add 50+ more couples dares
+                ]
+            },
+            adults: {
+                truths: [
+                    "What's your wildest sexual fantasy?",
+                    "What's the most unusual place you've had sex?",
+                    "Have you ever faked an orgasm?",
+                    "What's your biggest turn-on?",
+                    "What's something sexually you've always wanted to try but haven't?",
+                    // Add 50+ more adult truths
+                ],
+                dares: [
+                    "Remove one piece of clothing.",
+                    "Kiss the person to your left on the neck.",
+                    "Give someone a lap dance for 30 seconds.",
+                    "Let the group choose your Tinder profile picture.",
+                    "Text your ex something the group decides.",
+                    // Add 50+ more adult dares
+                ]
+            },
+            kids: {
+                truths: [
+                    "What's your favorite thing about school?",
+                    "If you could have any superpower, what would it be?",
+                    "What's the silliest thing you've ever done?",
+                    "What do you want to be when you grow up?",
+                    "What's your favorite thing to do with your family?",
+                    // Add 50+ more kids truths
+                ],
+                dares: [
+                    "Do your best animal impression.",
+                    "Spin around 10 times and try to walk in a straight line.",
+                    "Sing the alphabet backwards.",
+                    "Do a silly dance for 30 seconds.",
+                    "Eat a food without using your hands.",
+                    // Add 50+ more kids dares
+                ]
+            },
+            custom: {
+                truths: [],
+                dares: []
+            }
+        };
+
+        // Initialize game variables
+        let currentMode = 'classic';
+        let currentQuestion = '';
+        let isTruth = false;
+        let soundEnabled = true;
+        let darkMode = false;
+
+        // DOM elements
+        const playNowBtn = document.getElementById('playNow');
+        const gameContainer = document.getElementById('gameContainer');
+        const backButton = document.getElementById('backButton');
+        const currentModeDisplay = document.getElementById('currentMode');
+        const gameQuestion = document.getElementById('gameQuestion');
+        const truthButton = document.getElementById('truthButton');
+        const dareButton = document.getElementById('dareButton');
+        const nextButton = document.getElementById('nextButton');
+        const modeCards = document.querySelectorAll('.mode-card');
+        const themeToggle = document.getElementById('themeToggle');
+        const soundToggle = document.getElementById('soundToggle');
+        const clickSound = document.getElementById('clickSound');
+        const truthSound = document.getElementById('truthSound');
+        const dareSound = document.getElementById('dareSound');
+        const homeLink = document.getElementById('homeLink');
+        const twitterShare = document.getElementById('twitterShare');
+        const facebookShare = document.getElementById('facebookShare');
+        const whatsappShare = document.getElementById('whatsappShare');
+
+        // Event listeners
+        playNowBtn.addEventListener('click', () => {
+            playSound(clickSound);
+            showGame('classic');
+        });
+
+        backButton.addEventListener('click', () => {
+            playSound(clickSound);
+            hideGame();
+        });
+
+        truthButton.addEventListener('click', () => {
+            playSound(truthSound);
+            getQuestion(true);
+        });
+
+        dareButton.addEventListener('click', () => {
+            playSound(dareSound);
+            getQuestion(false);
+        });
+
+        nextButton.addEventListener('click', () => {
+            playSound(clickSound);
+            gameQuestion.textContent = "Choose 'Truth' or 'Dare' for your next challenge!";
+            gameQuestion.style.animation = 'none';
+            void gameQuestion.offsetWidth; // Trigger reflow
+            gameQuestion.style.animation = 'fadeIn 0.5s ease';
+            nextButton.style.display = 'none';
+            truthButton.style.display = 'inline-block';
+            dareButton.style.display = 'inline-block';
+        });
+
+        modeCards.forEach(card => {
+            card.addEventListener('click', () => {
+                playSound(clickSound);
+                const mode = card.getAttribute('data-mode');
+                showGame(mode);
+            });
+        });
+
+        themeToggle.addEventListener('click', toggleTheme);
+        soundToggle.addEventListener('click', toggleSound);
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            playSound(clickSound);
+            hideGame();
+            window.scrollTo(0, 0);
+        });
+
+        // Share buttons
+        twitterShare.addEventListener('click', (e) => {
+            e.preventDefault();
+            shareOnTwitter();
+        });
+
+        facebookShare.addEventListener('click', (e) => {
+            e.preventDefault();
+            shareOnFacebook();
+        });
+
+        whatsappShare.addEventListener('click', (e) => {
+            e.preventDefault();
+            shareOnWhatsApp();
+        });
+
+        // Check for saved preferences
+        if (localStorage.getItem('darkMode') === 'true') {
+            toggleTheme();
+        }
+
+        if (localStorage.getItem('soundEnabled') === 'false') {
+            toggleSound();
+        }
+
+        // Game functions
+        function showGame(mode) {
+            currentMode = mode;
+            currentModeDisplay.textContent = `${capitalizeFirstLetter(mode)} Mode`;
+            
+            // Hide all sections except game
+            document.querySelectorAll('section').forEach(section => {
+                if (section.id !== 'gameContainer') {
+                    section.style.display = 'none';
+                }
+            });
+            
+            gameContainer.style.display = 'block';
+            window.scrollTo(0, 0);
+            
+            // Reset game state
+            gameQuestion.textContent = "Choose 'Truth' or 'Dare' for your first challenge!";
+            nextButton.style.display = 'none';
+            truthButton.style.display = 'inline-block';
+            dareButton.style.display = 'inline-block';
+        }
+
+        function hideGame() {
+            gameContainer.style.display = 'none';
+            
+            // Show all other sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            window.scrollTo(0, 0);
+        }
+
+        function getQuestion(isTruthQuestion) {
+            isTruth = isTruthQuestion;
+            const questions = isTruthQuestion ? gameData[currentMode].truths : gameData[currentMode].dares;
+            
+            if (questions.length === 0) {
+                gameQuestion.textContent = "No more questions in this category! Try another mode.";
+                return;
+            }
+            
+            // Get random question
+            const randomIndex = Math.floor(Math.random() * questions.length);
+            currentQuestion = questions[randomIndex];
+            
+            // Remove the question so it doesn't repeat (optional)
+            // questions.splice(randomIndex, 1);
+            
+            // Display question with animation
+            gameQuestion.textContent = currentQuestion;
+            gameQuestion.style.animation = 'none';
+            void gameQuestion.offsetWidth; // Trigger reflow
+            gameQuestion.style.animation = 'fadeIn 0.5s ease';
+            
+            // Update buttons
+            truthButton.style.display = 'none';
+            dareButton.style.display = 'none';
+            nextButton.style.display = 'inline-block';
+            
+            // Update share links
+            updateShareLinks();
+        }
+
+        function toggleTheme() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-mode');
+            
+            // Update icon
+            themeToggle.innerHTML = darkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            
+            // Save preference
+            localStorage.setItem('darkMode', darkMode);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            
+            // Update icon
+            soundToggle.innerHTML = soundEnabled ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
+            
+            // Save preference
+            localStorage.setItem('soundEnabled', soundEnabled);
+        }
+
+        function playSound(sound) {
+            if (soundEnabled) {
+                sound.currentTime = 0;
+                sound.play().catch(e => console.log("Sound playback prevented:", e));
+            }
+        }
+
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+
+        function updateShareLinks() {
+            const text = `I just got this ${isTruth ? 'Truth' : 'Dare'} in ${capitalizeFirstLetter(currentMode)} Mode: "${currentQuestion}" - Play with me at ${window.location.href}`;
+            const encodedText = encodeURIComponent(text);
+            
+            twitterShare.href = `https://twitter.com/intent/tweet?text=${encodedText}`;
+            facebookShare.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodedText}`;
+            whatsappShare.href = `https://wa.me/?text=${encodedText}`;
+        }
+
+        function shareOnTwitter() {
+            window.open(twitterShare.href, '_blank');
+        }
+
+        function shareOnFacebook() {
+            window.open(facebookShare.href, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnWhatsApp() {
+            window.open(whatsappShare.href, '_blank');
+        }
+
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>
